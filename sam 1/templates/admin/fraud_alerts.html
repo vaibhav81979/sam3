@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Fraud Alerts{% endblock %}
+
+{% block content %}
+<div class="flex flex-1">
+    <aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-white dark:bg-slate-900 p-4 gap-2">
+        <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300"
+                href="{{ url_for('admin.dashboard') }}">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300"
+                href="{{ url_for('admin.voters') }}">
+                <span class="material-symbols-outlined">group</span> Voters
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white font-semibold"
+                href="{{ url_for('admin.fraud_alerts') }}">
+                <span class="material-symbols-outlined">security</span> Security Logs
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6">
+        <div>
+            <h1 class="text-2xl font-bold">Security &amp; Fraud Alerts</h1>
+            <p class="text-sm text-slate-500">Monitor and resolve suspicious activities across all constituencies</p>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% set critical = alerts | selectattr('risk_level', 'eq', 'critical') | rejectattr('is_resolved') | list |
+            length %}
+            {% set high = alerts | selectattr('risk_level', 'eq', 'high') | rejectattr('is_resolved') | list | length %}
+            {% set total_unresolved = alerts | rejectattr('is_resolved') | list | length %}
+            <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-200 dark:border-red-800">
+                <p class="text-xs font-bold text-red-400 uppercase">Critical</p>
+                <p class="text-3xl font-black text-red-600">{{ critical }}</p>
+            </div>
+            <div
+                class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-xl border border-orange-200 dark:border-orange-800">
+                <p class="text-xs font-bold text-orange-400 uppercase">High Risk</p>
+                <p class="text-3xl font-black text-orange-600">{{ high }}</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-bold text-slate-400 uppercase">Total Unresolved</p>
+                <p class="text-3xl font-black">{{ total_unresolved }}</p>
+            </div>
+        </div>
+
+        <!-- Alert list -->
+        <div
+            class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-slate-50 dark:bg-slate-950 text-slate-500 text-xs font-bold uppercase tracking-wider">
+                            <th class="px-6 py-4">Timestamp</th>
+                            <th class="px-6 py-4">Alert Type</th>
+                            <th class="px-6 py-4">Constituency</th>
+                            <th class="px-6 py-4">Detail</th>
+                            <th class="px-6 py-4">Risk</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        {% for alert in alerts %}
+                        <tr class="hover:bg-slate-50/50 transition-colors {% if not alert.is_resolved %}bg-red-50/30{% endif %}"
+                            id="fa-{{ alert.id }}">
+                            <td class="px-6 py-4 text-slate-500 whitespace-nowrap text-xs">{{
+                                alert.timestamp.strftime('%H:%M:%S | %d %b %Y') if alert.timestamp else '' }}</td>
+                            <td class="px-6 py-4 font-bold">
+                                <span
+                                    class="flex items-center gap-1.5
+                                    {% if alert.risk_level == 'critical' %}text-rose-600{% elif alert.risk_level == 'high' %}text-orange-600{% else %}text-yellow-600{% endif %}">
+                                    <span class="material-symbols-outlined text-sm">{% if 'duplicate' in
+                                        alert.alert_type %}content_copy{% elif 'face' in alert.alert_type
+                                        %}face_retouching_off{% else %}warning{% endif %}</span>
+                                    {{ alert.alert_type | replace('_', ' ') | title }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">{{ alert.constituency or 'N/A' }}</td>
+                            <td class="px-6 py-4 text-xs text-slate-600 max-w-[300px]">{{ alert.detail }}</td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-0.5 rounded font-bold text-[10px]
+                                    {% if alert.risk_level == 'critical' %}bg-rose-100 text-rose-700
+                                    {% elif alert.risk_level == 'high' %}bg-orange-100 text-orange-700
+                                    {% else %}bg-yellow-100 text-yellow-700{% endif %}">
+                                    {{ alert.risk_level | upper }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if alert.is_resolved %}
+                                <span class="text-green-600 text-xs font-bold">✅ Resolved</span>
+                                {% else %}
+                                <span class="text-red-500 text-xs font-bold">⏳ Open</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if not alert.is_resolved %}
+                                <button onclick="resolve({{ alert.id }})"
+                                    class="px-3 py-1 bg-indian-green text-white rounded text-xs font-bold">Resolve</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% if not alerts %}
+                        <tr>
+                            <td colspan="7" class="px-6 py-8 text-center text-slate-400">No fraud alerts.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function resolve(id) {
+        if (!confirm('Mark this alert as resolved?')) return;
+        fetch('/admin/api/resolve-alert/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+            .then(r => r.json())
+            .then(data => { if (data.success) location.reload(); });
+    }
+</script>
+{% endblock %}

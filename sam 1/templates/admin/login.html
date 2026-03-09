@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<main class="flex-1 flex items-center justify-center p-4">
+    <div
+        class="w-full max-w-md bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-gradient-to-r from-indian-blue to-indian-blue/80 p-6 text-white text-center">
+            <span class="material-symbols-outlined text-4xl mb-2">admin_panel_settings</span>
+            <h1 class="text-2xl font-bold">Admin Portal</h1>
+            <p class="text-sm opacity-80">Election Commission of India</p>
+        </div>
+        <form method="POST" action="{{ url_for('admin.admin_login') }}" class="p-8 space-y-6">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Username</label>
+                <div class="relative">
+                    <input name="username" required
+                        class="w-full h-12 px-4 pl-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indian-blue/50 focus:border-indian-blue"
+                        placeholder="Enter username" type="text" />
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">person</span>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Password</label>
+                <div class="relative">
+                    <input name="password" required
+                        class="w-full h-12 px-4 pl-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indian-blue/50 focus:border-indian-blue"
+                        placeholder="Enter password" type="password" />
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">lock</span>
+                </div>
+            </div>
+            <button type="submit"
+                class="w-full py-3 bg-indian-blue text-white rounded-lg font-bold text-lg hover:opacity-90 shadow-lg transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">login</span>
+                Sign In
+            </button>
+            <p class="text-center text-xs text-slate-400">Authorized personnel only. All activities are logged.</p>
+        </form>
+    </div>
+</main>
+{% endblock %}

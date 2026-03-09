@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Voter Management{% endblock %}
+
+{% block content %}
+<div class="flex flex-1">
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-white dark:bg-slate-900 p-4 gap-2">
+        <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300 transition-colors"
+                href="{{ url_for('admin.dashboard') }}">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white font-semibold"
+                href="{{ url_for('admin.voters') }}">
+                <span class="material-symbols-outlined">group</span> Voters
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300 transition-colors"
+                href="{{ url_for('admin.fraud_alerts') }}">
+                <span class="material-symbols-outlined">security</span> Security Logs
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold">Voter Management</h1>
+                <p class="text-sm text-slate-500">Search, verify, and manage registered voters</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="bulkVerify()"
+                    class="px-4 py-2 bg-indian-green text-white rounded-lg text-sm font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">verified</span> Bulk Verify Selected
+                </button>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <form method="GET" action="{{ url_for('admin.voters') }}" class="flex gap-2">
+            <div class="relative flex-1">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                <input name="search" value="{{ search }}"
+                    class="w-full h-12 pl-10 pr-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary"
+                    placeholder="Search by EPIC, name, or constituency..." type="text" />
+            </div>
+            <button type="submit" class="px-6 py-2 bg-primary text-white rounded-lg font-bold">Search</button>
+        </form>
+
+        <!-- Table -->
+        <div
+            class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-slate-50 dark:bg-slate-950 text-slate-500 text-xs font-bold uppercase tracking-wider">
+                            <th class="px-6 py-4"><input type="checkbox" id="select-all" onclick="toggleAll(this)" />
+                            </th>
+                            <th class="px-6 py-4">EPIC</th>
+                            <th class="px-6 py-4">Name</th>
+                            <th class="px-6 py-4">Constituency</th>
+                            <th class="px-6 py-4">DOB</th>
+                            <th class="px-6 py-4">Verified</th>
+                            <th class="px-6 py-4">Voted</th>
+                            <th class="px-6 py-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        {% for v in voters %}
+                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
+                            id="voter-{{ v.id }}">
+                            <td class="px-6 py-4"><input type="checkbox" class="voter-check" value="{{ v.id }}" /></td>
+                            <td class="px-6 py-4 font-mono font-bold text-primary">{{ v.epic_number }}</td>
+                            <td class="px-6 py-4 font-semibold">{{ v.full_name }}</td>
+                            <td class="px-6 py-4 text-slate-500">{{ v.constituency }}</td>
+                            <td class="px-6 py-4 text-slate-500">{{ v.dob.strftime('%d/%m/%Y') if v.dob else '' }}</td>
+                            <td class="px-6 py-4">
+                                {% if v.is_verified %}
+                                <span
+                                    class="px-2 py-0.5 rounded bg-green-100 text-green-700 font-bold text-[10px]">VERIFIED</span>
+                                {% else %}
+                                <span
+                                    class="px-2 py-0.5 rounded bg-yellow-100 text-yellow-700 font-bold text-[10px]">PENDING</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if v.has_voted %}
+                                <span class="text-indian-green font-bold">✅</span>
+                                {% else %}
+                                <span class="text-slate-400">—</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if not v.is_verified %}
+                                <button onclick="verifyVoter({{ v.id }})"
+                                    class="text-primary hover:underline font-semibold text-xs">Verify</button>
+                                {% else %}
+                                <span class="text-slate-400 text-xs">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% if not voters %}
+                        <tr>
+                            <td colspan="8" class="px-6 py-8 text-center text-slate-400">No voters found.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            {% if pagination %}
+            <div
+                class="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-slate-500">
+                <p>Page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} total)</p>
+                <div class="flex gap-2">
+                    {% if pagination.has_prev %}
+                    <a href="?page={{ pagination.prev_num }}&search={{ search }}"
+                        class="px-3 py-1.5 rounded border border-slate-200 hover:bg-slate-50 no-underline text-slate-700">Previous</a>
+                    {% endif %}
+                    {% if pagination.has_next %}
+                    <a href="?page={{ pagination.next_num }}&search={{ search }}"
+                        class="px-3 py-1.5 rounded border border-primary/20 bg-primary/5 text-primary no-underline">Next</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleAll(el) {
+        document.querySelectorAll('.voter-check').forEach(c => c.checked = el.checked);
+    }
+
+    function verifyVoter(id) {
+        fetch('/admin/api/verify-voter/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) { location.reload(); }
+                else { alert(data.message); }
+            });
+    }
+
+    function bulkVerify() {
+        let ids = [];
+        document.querySelectorAll('.voter-check:checked').forEach(c => ids.push(parseInt(c.value)));
+        if (ids.length === 0) { alert('No voters selected.'); return; }
+        if (!confirm('Verify ' + ids.length + ' voters?')) return;
+
+        fetch('/admin/api/bulk-verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ voter_ids: ids })
+        })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) { location.reload(); }
+                else { alert(data.message); }
+            });
+    }
+</script>
+{% endblock %}

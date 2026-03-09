@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Vote Cast Successfully{% endblock %}
+
+{% block content %}
+<main class="flex-1 flex flex-col items-center justify-start px-4 py-10 md:py-16">
+    <div class="max-w-[640px] w-full text-center space-y-6">
+        <!-- Status Icon -->
+        <div class="flex justify-center">
+            <div
+                class="size-24 rounded-full bg-indian-green/10 flex items-center justify-center text-indian-green border-4 border-indian-green/20">
+                <span class="material-symbols-outlined" style="font-size:60px">check_circle</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="space-y-2">
+            <h1 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-bold tracking-tight">Vote Cast
+                Successfully</h1>
+            <div class="h-1 w-24 bg-gradient-to-r from-primary via-slate-200 to-indian-green mx-auto rounded-full">
+            </div>
+            <p class="text-slate-600 dark:text-slate-400 text-lg font-medium pt-2">
+                Thank you for participating in the largest democracy.
+            </p>
+        </div>
+
+        <!-- Receipt Card -->
+        <div
+            class="bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden text-left mt-8">
+            <div
+                class="bg-primary/5 dark:bg-primary/10 px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                <h2 class="text-slate-900 dark:text-white text-lg font-bold">Digital Receipt</h2>
+                <span
+                    class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-1 rounded">Secure</span>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Voter Name</p>
+                        <p class="text-slate-900 dark:text-slate-100 font-medium">{{ vote_info.get('voter_name', 'N/A')
+                            }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Transaction ID</p>
+                        <p class="text-slate-900 dark:text-slate-100 font-mono text-sm">{{
+                            vote_info.get('transaction_id', 'N/A') }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Timestamp</p>
+                        <p class="text-slate-900 dark:text-slate-100 font-medium">{{ vote_info.get('timestamp', 'N/A')
+                            }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Constituency</p>
+                        <p class="text-slate-900 dark:text-slate-100 font-medium">{{ vote_info.get('constituency',
+                            'N/A') }}</p>
+                    </div>
+                </div>
+                <div
+                    class="pt-4 mt-4 border-t border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center">
+                    <!-- QR Code placeholder -->
+                    <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg mb-4">
+                        <div class="size-32 bg-white border border-slate-200 rounded flex items-center justify-center">
+                            <div class="text-center">
+                                <span class="material-symbols-outlined text-4xl text-slate-400">qr_code_2</span>
+                                <p class="text-[8px] text-slate-400 mt-1">{{ vote_info.get('transaction_id', '')[:16] }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 text-center max-w-[280px]">
+                        This receipt is digitally signed by the Election Commission of India. Your vote choice remains
+                        private and encrypted.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <button onclick="window.print()"
+                class="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined">download</span>
+                Print / Save Receipt
+            </button>
+            <a href="{{ url_for('voter.index') }}"
+                class="flex-1 flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-bold py-4 px-6 rounded-xl transition-all no-underline">
+                <span class="material-symbols-outlined">home</span>
+                Return to Home
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

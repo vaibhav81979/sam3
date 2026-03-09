@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff9933", // Saffron
+                        "secondary": "#138808", // Indian Green
+                        "ash": "#94a3b8",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#23190f",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Unified EPIC Recovery | National E-Voting Portal</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 md:px-20 lg:px-40 py-4 z-10 relative">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center p-2 rounded-lg bg-primary/10">
+<span class="material-symbols-outlined text-primary text-3xl">how_to_reg</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">National E-Voting Portal</h2>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Government of India</p>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Support</a>
+</nav>
+<div class="size-10 rounded-full border-2 border-primary/20 bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC80KCM09u-mdZgXTqKBMwpBQRRxmzed5Wo5raxinlND_j0D90tSUtx41U3McJ2lPArP0EndR7QPxA4evE0jCZ4g4yqVa8HYQkDVzFtc28px3an5Djhai7EDJEOCgYvm3h9ZYDUEypj2pGDi4CDT2kKz0w4NfizVEl4LZYfLB-GOIYg5Mred3kfWzkMTtmZk5QYhicx1xCg8VaU_kYSRnbKwkBkyI3zHaTETrWSxFsOgu8T2rBJICYTLQ0H6krTAN8_bzDGj-ln2k-8"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center py-10 px-6">
+<div class="max-w-6xl w-full mb-6">
+<nav class="flex items-center gap-2 text-sm">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-sm text-slate-400">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-100 font-medium">Recover EPIC</span>
+</nav>
+</div>
+<div class="max-w-6xl w-full bg-white dark:bg-slate-900 rounded-xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+<div class="flex-1 p-8 md:p-10 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 relative">
+<div class="absolute top-0 left-0 right-0 h-1 md:hidden flex">
+<div class="flex-1 bg-primary"></div>
+<div class="flex-1 bg-white"></div>
+<div class="flex-1 bg-secondary"></div>
+</div>
+<div class="mb-6">
+<h1 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Identify Yourself</h1>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Select your preferred ID type and enter the number to receive a One-Time Password.</p>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Verification Method</label>
+<div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<label class="flex-1 relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="verification_type" type="radio" value="aadhaar"/>
+<div class="flex items-center justify-center py-2.5 rounded-md text-sm font-medium text-slate-500 peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-primary peer-checked:shadow-sm transition-all duration-200">
+<span class="material-symbols-outlined text-lg mr-2">fingerprint</span>
+                                Aadhaar
+                            </div>
+</label>
+<label class="flex-1 relative cursor-pointer group">
+<input class="peer sr-only" name="verification_type" type="radio" value="ration"/>
+<div class="flex items-center justify-center py-2.5 rounded-md text-sm font-medium text-slate-500 peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:text-primary peer-checked:shadow-sm transition-all duration-200">
+<span class="material-symbols-outlined text-lg mr-2">description</span>
+                                Ration Card
+                            </div>
+</label>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2" for="id_number">ID Number</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">badge</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm" id="id_number" name="id_number" placeholder="XXXX - XXXX - XXXX" type="text"/>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 group shadow-lg shadow-primary/20 mt-4" onclick="document.getElementById('otp-section').classList.remove('opacity-50', 'pointer-events-none'); document.getElementById('otp-input').focus();" type="button">
+<span>Send OTP</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">send</span>
+</button>
+<div class="flex items-center gap-2 text-xs text-slate-500 mt-4">
+<span class="material-symbols-outlined text-secondary text-base">verified_user</span>
+<span>Secure connection via National Voter Service</span>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-slate-50 dark:bg-slate-800/50 p-8 md:p-10 flex flex-col justify-center opacity-50 pointer-events-none transition-all duration-500 ease-in-out relative overflow-hidden" id="otp-section">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-10 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="mb-6 flex items-start gap-4">
+<div class="p-3 bg-white dark:bg-slate-800 rounded-full shadow-sm border border-slate-100 dark:border-slate-700">
+<span class="material-symbols-outlined text-secondary text-2xl">lock_clock</span>
+</div>
+<div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">OTP Verification</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Enter the 6-digit code sent to your registered mobile.</p>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">One-Time Password</label>
+<div class="flex justify-between gap-2 max-w-xs">
+<input class="w-full h-12 text-center text-xl font-bold tracking-widest border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all shadow-sm" id="otp-input" maxlength="6" placeholder="• • • • • •" type="text"/>
+</div>
+<div class="flex justify-between items-center mt-3">
+<span class="text-xs text-slate-500">Expires in 02:59</span>
+<button class="text-xs font-medium text-primary hover:underline">Resend OTP</button>
+</div>
+</div>
+<button class="w-full bg-secondary hover:bg-secondary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 group shadow-lg shadow-secondary/20" type="submit">
+<span>Verify &amp; Proceed</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+<p class="text-xs text-slate-500 text-center">
+                            Having trouble? <a class="text-primary hover:underline" href="#">Contact Support</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-12 text-center w-full">
+<div class="flex items-center justify-center gap-4 mb-4 opacity-50 grayscale">
+<img class="h-10" data-alt="Digital India Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwlIzbzv8Tz9XjoFKkf-7yQd2wHGwVQMXI_qzWODYjL6afUkXtCtEiCzMm3NuIK1DjP-fS5ykiV3uOVsQcbKsdb0Hcjt_9X9-6DSFGRhmOu1yXLusdVRp-mEQSssdlR3516WzCNun_iEpLQo4t6SOTRtUFu7WdFsYtx86cFUphD988nqMRNoo1Vjbv2DZPRv--n8-uJUx-m6FvXTARubGSFqDwF-h8J1fTauFJDuk6qsbIfs59TqCqE1p71da0pHcvZ_pxxy7jzhQ7"/>
+<img class="h-10" data-alt="ECI Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnLg3KpvB0dhvHW5zrnwH-7s8GXbcFTvWC0HylQzZQAuvxuA93SCXbE_KoqwqObipog1uQNITovkPTWSMyRlPwZ-XZFk6oVqmP4apz1-tLiFeGAh8LN2mOgGUxG3dZR2SaAZQ45xPlhPTzPhuR1cvQW6UgR8TzWT0j4s6oXHIDzqYQ8mdu2O2laR_AjCSM7T_ZWlXgmAdjUD6sRktT19JS8A4VBjCA-xp8d4djCH5lQkuJL32j20A9wnLRAfaTqeaVlnAocIcYUf5S"/>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-500">
+                © 2024 Election Commission of India. All Rights Reserved.
+            </p>
+</footer>
+</main>
+</div>
+
+</body></html>

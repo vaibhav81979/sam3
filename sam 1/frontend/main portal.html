@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff9933",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#23190f",
+                        "indian-green": "#138808",
+                        "indian-blue": "#000080"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>National E-Voting Portal - Digital India</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-20 py-4 bg-white dark:bg-slate-900 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl">account_balance</span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">National E-Voting Portal</h2>
+<span class="text-[10px] uppercase tracking-widest text-indian-green font-bold">Government of India</span>
+</div>
+</div>
+<div class="hidden lg:flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-8">
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Registration</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Voter Login</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Live Results</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors" href="#">Admin</a>
+</nav>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold shadow-md hover:bg-primary/90 transition-all">
+                        Vote Now
+                    </button>
+<div class="flex items-center gap-2 border-l border-slate-200 dark:border-slate-700 pl-6">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">language</span>
+</div>
+<span class="text-xs font-bold">EN</span>
+</div>
+</div>
+<!-- Mobile Menu Icon -->
+<div class="lg:hidden flex items-center">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section -->
+<div class="px-6 md:px-20 py-12 md:py-20">
+<div class="max-w-7xl mx-auto flex flex-col gap-10 lg:flex-row items-center">
+<div class="flex flex-col gap-8 flex-1">
+<div class="flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary w-fit">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="text-xs font-bold uppercase tracking-wider">Secure &amp; Verified</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-4xl md:text-6xl font-black leading-tight tracking-tight">
+                                    Secure <span class="text-primary">Digital Democracy</span> for Every Indian
+                                </h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg max-w-xl leading-relaxed">
+                                    Experience the future of voting with advanced Face Authentication and Biometric verification. Your vote is protected by world-class encryption and multi-factor security.
+                                </p>
+</div>
+<div class="flex flex-wrap gap-4">
+<button class="flex min-w-[180px] items-center justify-center rounded-lg h-14 px-8 bg-primary text-white text-lg font-bold shadow-lg hover:shadow-primary/20 transition-all">
+                                    Register to Vote
+                                </button>
+<button class="flex min-w-[180px] items-center justify-center rounded-lg h-14 px-8 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-lg font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                                    How it Works
+                                </button>
+</div>
+<div class="flex items-center gap-4 text-sm text-slate-500 italic">
+<span class="material-symbols-outlined text-indian-green">check_circle</span>
+                                Fully compliant with Election Commission of India standards.
+                            </div>
+</div>
+<div class="flex-1 w-full relative">
+<div class="aspect-video w-full bg-slate-200 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-700" data-alt="Digital representation of voting in India with national flag elements" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwL_x43mUSUhiA92ZHjq9yjIvA2aZt9VbGjMSjdw_v-G4TuwZZ_6uJwFEPyOBaBi5KuhIQHpOCQmD6OreB2DIpyvtBe9gGwS7KV5RzO6gbnNHzkwjQY2aZOqILRHm71xeodQeGezDxRmh6GPJn5bu9ReB0E9Lzfweb6V5UYlHVm4xIDN4bfoYqHGS0ZTYPwLVQIkIVHRGi6AGR_ynft9T3udZe44SfxF8lGVUNDuQbTVDl9lUZylN-CjC4T5V6TQAndvPGMxwuLTAy"); background-size: cover; background-position: center;'>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent"></div>
+</div>
+<!-- Floating Security Card -->
+<div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-xl flex items-center gap-4 border border-slate-100 dark:border-slate-700">
+<div class="size-12 rounded-full bg-indian-green/20 text-indian-green flex items-center justify-center">
+<span class="material-symbols-outlined">face</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase">Verification</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white">AI Face Auth Active</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Features/Security Section -->
+<div class="bg-slate-100 dark:bg-slate-900/50 px-6 md:px-20 py-16">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<div class="flex flex-col gap-3 text-center items-center">
+<h2 class="text-slate-900 dark:text-white text-3xl font-bold tracking-tight">How Secure E-Voting Works</h2>
+<p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+                                Our platform utilizes a three-tier verification process to ensure every vote is authentic, anonymous, and tamper-proof.
+                            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="group bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-primary transition-all">
+<div class="size-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">face_6</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Face Authentication</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    AI-powered liveness detection verifies identity in real-time against Aadhaar database to prevent spoofing.
+                                </p>
+</div>
+<!-- Feature 2 -->
+<div class="group bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-indian-green transition-all">
+<div class="size-14 rounded-xl bg-indian-green/10 text-indian-green flex items-center justify-center mb-6 group-hover:bg-indian-green group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">fingerprint</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Biometric Sync</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Secondary fingerprint verification ensures a dual-layer safety net for complete identity assurance.
+                                </p>
+</div>
+<!-- Feature 3 -->
+<div class="group bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-indian-blue transition-all">
+<div class="size-14 rounded-xl bg-indian-blue/10 text-indian-blue flex items-center justify-center mb-6 group-hover:bg-indian-blue group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">encrypted</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Encrypted Ballot</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    End-to-end blockchain encryption ensures your vote remains anonymous and cannot be altered after submission.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Statistics Section -->
+<div class="px-6 md:px-20 py-16">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-primary/5 dark:bg-primary/10 p-8 rounded-2xl text-center border border-primary/10">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">Registered Voters</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">940M+</p>
+<div class="mt-2 text-indian-green text-sm font-bold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                    +12% this cycle
+                                </div>
+</div>
+<div class="bg-indian-green/5 dark:bg-indian-green/10 p-8 rounded-2xl text-center border border-indian-green/10">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">States Covered</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">36</p>
+<div class="mt-2 text-slate-500 text-sm font-bold">UTs Included</div>
+</div>
+<div class="bg-indian-blue/5 dark:bg-indian-blue/10 p-8 rounded-2xl text-center border border-indian-blue/10">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">Security Rating</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">A++</p>
+<div class="mt-2 text-indian-green text-sm font-bold">CERT-In Certified</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 p-8 rounded-2xl text-center border border-slate-200 dark:border-slate-700">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2">Processing Speed</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">0.3s</p>
+<div class="mt-2 text-slate-500 text-sm font-bold">Per Verification</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Services Grid -->
+<div class="px-6 md:px-20 pb-20">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+<span class="size-2 bg-primary rounded-full"></span>
+                            Important Citizen Services
+                        </h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<a class="flex items-center p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all group" href="#">
+<span class="material-symbols-outlined text-primary mr-4 group-hover:scale-110 transition-transform">how_to_reg</span>
+<span class="font-bold">New Registration</span>
+</a>
+<a class="flex items-center p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all group" href="#">
+<span class="material-symbols-outlined text-indian-green mr-4 group-hover:scale-110 transition-transform">search</span>
+<span class="font-bold">Search Electoral Roll</span>
+</a>
+<a class="flex items-center p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all group" href="#">
+<span class="material-symbols-outlined text-indian-blue mr-4 group-hover:scale-110 transition-transform">download_for_offline</span>
+<span class="font-bold">Download e-EPIC</span>
+</a>
+<a class="flex items-center p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all group" href="#">
+<span class="material-symbols-outlined text-red-500 mr-4 group-hover:scale-110 transition-transform">report_problem</span>
+<span class="font-bold">Grievance Portal</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 text-white px-6 md:px-20 py-12">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
+<div class="flex flex-col gap-4 max-w-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<span class="text-xl font-bold">National E-Voting Portal</span>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed">
+                            An initiative by the Election Commission of India to digitize the democratic process, ensuring every voice counts from anywhere in the country.
+                        </p>
+<div class="flex gap-4 mt-2">
+<div class="size-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-sm">public</span>
+</div>
+<div class="size-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-sm">mail</span>
+</div>
+<div class="size-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white cursor-pointer">
+<span class="material-symbols-outlined text-sm">call</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-10 flex-1 justify-end">
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-slate-200">Resources</h4>
+<nav class="flex flex-col gap-2 text-sm text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Voter Guide</a>
+<a class="hover:text-primary transition-colors" href="#">Candidate List</a>
+<a class="hover:text-primary transition-colors" href="#">Polling Stations</a>
+<a class="hover:text-primary transition-colors" href="#">FAQs</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-slate-200">Legal</h4>
+<nav class="flex flex-col gap-2 text-sm text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Cyber Security</a>
+<a class="hover:text-primary transition-colors" href="#">Data Protection</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-slate-200">Contact</h4>
+<p class="text-sm text-slate-400">
+                                Toll Free: 1950<br/>
+                                Nirvachan Sadan, Ashoka Road<br/>
+                                New Delhi, 110001
+                            </p>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<p>© 2024 Election Commission of India. All Rights Reserved.</p>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-primary"></div>
+<div class="w-4 h-3 bg-white"></div>
+<div class="w-4 h-3 bg-indian-green"></div>
+</div>
+<p>Digital India Initiative</p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

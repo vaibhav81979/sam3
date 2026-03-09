@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block title %}Voter Registration{% endblock %}
+
+{% block content %}
+<main class="flex flex-1 justify-center py-8 px-4 md:px-20">
+    <div class="layout-content-container flex flex-col max-w-[1000px] flex-1">
+        <!-- Hero Section -->
+        <div
+            class="flex flex-wrap justify-between items-end gap-4 p-4 border-l-4 border-primary bg-white dark:bg-slate-900 rounded-r-xl shadow-sm mb-8">
+            <div class="flex min-w-72 flex-col gap-2">
+                <div class="flex items-center gap-2">
+                    <span
+                        class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Form
+                        6</span>
+                    <span class="text-slate-400 text-xs font-medium">Digital Enrollment Portal</span>
+                </div>
+                <h2 class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-tight">Voter
+                    Registration</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-base font-normal">Secure your right to vote. Complete
+                    your digital profile with face authentication.</p>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('voter.register') }}" id="registration-form">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Personal Information -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Section: Identity -->
+                    <section
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="size-8 rounded bg-primary flex items-center justify-center text-white">
+                                <span class="material-symbols-outlined text-sm">person</span>
+                            </div>
+                            <h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Personal Details</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Full Name
+                                    *</label>
+                                <input name="full_name" required
+                                    class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary"
+                                    placeholder="As per Aadhaar card" type="text" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Date of Birth
+                                    *</label>
+                                <input name="dob" required
+                                    class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary"
+                                    type="date" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Aadhaar Number
+                                    *</label>
+                                <div class="relative">
+                                    <input name="aadhaar" required maxlength="14"
+                                        class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary"
+                                        placeholder="XXXX XXXX XXXX" type="text" />
+                                    <span
+                                        class="material-symbols-outlined absolute right-3 top-3 text-slate-400">fingerprint</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Phone
+                                    Number</label>
+                                <input name="phone"
+                                    class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary"
+                                    placeholder="+91 XXXXX XXXXX" type="tel" />
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Section: Location -->
+                    <section
+                        class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="size-8 rounded bg-indian-green flex items-center justify-center text-white">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                            </div>
+                            <h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Location Details</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Constituency
+                                    *</label>
+                                <input name="constituency" required
+                                    class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-indian-green focus:border-indian-green"
+                                    placeholder="Enter your constituency" type="text" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Village /
+                                    Town</label>
+                                <input name="village"
+                                    class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-indian-green focus:border-indian-green"
+                                    placeholder="Enter your village name" type="text" />
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Biometrics -->
+                <div class="space-y-6">
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl shadow-md border border-slate-100 dark:border-slate-800 overflow-hidden">
+                        <div class="bg-indian-blue p-4 text-white">
+                            <h3 class="font-bold flex items-center gap-2 uppercase tracking-wide text-sm">
+                                <span class="material-symbols-outlined">security</span>
+                                Identity Verification
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-8">
+                            <!-- Face Auth -->
+                            <div class="flex flex-col items-center text-center gap-4">
+                                <div class="w-full aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg relative overflow-hidden flex items-center justify-center border border-slate-200 dark:border-slate-700"
+                                    id="camera-preview">
+                                    <video id="video" class="w-full h-full object-cover hidden" autoplay
+                                        playsinline></video>
+                                    <canvas id="canvas" class="hidden"></canvas>
+                                    <div id="camera-placeholder" class="flex flex-col items-center gap-2">
+                                        <span class="material-symbols-outlined text-slate-400 text-6xl">face</span>
+                                        <span class="text-xs text-slate-400">Camera preview will appear here</span>
+                                    </div>
+                                    <div id="capture-indicator"
+                                        class="hidden absolute inset-0 bg-green-500/20 flex items-center justify-center">
+                                        <span
+                                            class="material-symbols-outlined text-green-500 text-6xl">check_circle</span>
+                                    </div>
+                                    <div class="absolute top-2 right-2 flex gap-1" id="live-indicator"
+                                        style="display:none">
+                                        <span class="size-2 rounded-full bg-red-500"></span>
+                                        <span class="text-[10px] font-bold text-red-500 uppercase">Live</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-slate-100">Face Authentication</h4>
+                                    <p class="text-xs text-slate-500">Ensure proper lighting and neutral expression</p>
+                                </div>
+                                <button type="button" id="btn-start-camera"
+                                    class="w-full py-2 px-4 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 shadow-lg shadow-primary/20">
+                                    Start Camera
+                                </button>
+                                <button type="button" id="btn-capture"
+                                    class="w-full py-2 px-4 bg-indian-green text-white rounded-lg font-bold text-sm hover:bg-indian-green/90 hidden">
+                                    📸 Capture Photo
+                                </button>
+                                <button type="button" id="btn-retake"
+                                    class="w-full py-2 px-4 border border-slate-300 text-slate-600 rounded-lg font-bold text-sm hover:bg-slate-50 hidden">
+                                    ↻ Retake Photo
+                                </button>
+                                <p id="face-status" class="text-xs font-semibold hidden"></p>
+                            </div>
+                            <input type="hidden" name="face_image" id="face-image-input" />
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="p-2 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary" id="consent"
+                                name="consent" type="checkbox" required />
+                            <label class="text-xs text-slate-600 dark:text-slate-400" for="consent">
+                                I hereby declare that all details provided are correct to the best of my knowledge under
+                                the Representation of the People Act, 1950.
+                            </label>
+                        </div>
+                        <button type="submit" id="btn-submit"
+                            class="w-full bg-indian-green text-white py-4 rounded-xl font-black text-lg tracking-wide shadow-xl shadow-indian-green/20 hover:scale-[1.02] transition-transform flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled>
+                            <span class="material-symbols-outlined">how_to_reg</span>
+                            COMPLETE REGISTRATION
+                        </button>
+                        <p class="text-center text-[10px] text-slate-400 uppercase font-bold tracking-widest">Digital
+                            India | Secure E-Voting Portal</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        let video = document.getElementById('video');
+        let canvas = document.getElementById('canvas');
+        let stream = null;
+        let captured = false;
+
+        document.getElementById('btn-start-camera').addEventListener('click', async function () {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' } });
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                document.getElementById('camera-placeholder').style.display = 'none';
+                document.getElementById('live-indicator').style.display = 'flex';
+                this.classList.add('hidden');
+                document.getElementById('btn-capture').classList.remove('hidden');
+            } catch (err) {
+                alert('Camera access denied. Face capture is required for registration.');
+            }
+        });
+
+        document.getElementById('btn-capture').addEventListener('click', function () {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            let imageData = canvas.toDataURL('image/jpeg', 0.8);
+
+            // Verify face on server
+            fetch('{{ url_for("voter.api_face_register") }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image: imageData })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    let statusEl = document.getElementById('face-status');
+                    statusEl.classList.remove('hidden');
+                    if (data.success) {
+                        document.getElementById('face-image-input').value = imageData;
+                        statusEl.textContent = '✅ ' + data.message;
+                        statusEl.className = 'text-xs font-semibold text-green-600';
+                        document.getElementById('capture-indicator').classList.remove('hidden');
+                        document.getElementById('btn-capture').classList.add('hidden');
+                        document.getElementById('btn-retake').classList.remove('hidden');
+                        document.getElementById('btn-submit').disabled = false;
+                        captured = true;
+                        // Stop camera
+                        if (stream) stream.getTracks().forEach(t => t.stop());
+                        document.getElementById('live-indicator').style.display = 'none';
+                    } else {
+                        statusEl.textContent = '❌ ' + data.message;
+                        statusEl.className = 'text-xs font-semibold text-red-600';
+                    }
+                })
+                .catch(() => {
+                    // If server error, still allow registration with image
+                    document.getElementById('face-image-input').value = imageData;
+                    document.getElementById('btn-submit').disabled = false;
+                    captured = true;
+                });
+        });
+
+        document.getElementById('btn-retake').addEventListener('click', async function () {
+            captured = false;
+            document.getElementById('face-image-input').value = '';
+            document.getElementById('capture-indicator').classList.add('hidden');
+            document.getElementById('face-status').classList.add('hidden');
+            document.getElementById('btn-submit').disabled = true;
+            this.classList.add('hidden');
+            document.getElementById('btn-capture').classList.remove('hidden');
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' } });
+                video.srcObject = stream;
+                document.getElementById('live-indicator').style.display = 'flex';
+            } catch (e) { }
+        });
+
+        // Enable submit when consent + face capture
+        document.getElementById('consent').addEventListener('change', function () {
+            document.getElementById('btn-submit').disabled = !(this.checked && captured);
+        });
+    })();
+</script>
+{% endblock %}

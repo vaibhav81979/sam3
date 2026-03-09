@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Recover EPIC Number{% endblock %}
+
+{% block content %}
+<main class="flex-1 flex flex-col items-center py-10 px-6">
+    <div class="max-w-6xl w-full mb-6">
+        <nav class="flex items-center gap-2 text-sm">
+            <a class="text-slate-500 dark:text-slate-400 hover:text-primary"
+                href="{{ url_for('voter.index') }}">Home</a>
+            <span class="material-symbols-outlined text-sm text-slate-400">chevron_right</span>
+            <span class="text-slate-900 dark:text-slate-100 font-medium">Recover EPIC</span>
+        </nav>
+    </div>
+    <div
+        class="max-w-6xl w-full bg-white dark:bg-slate-900 rounded-xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+        <!-- Left: ID Entry -->
+        <div
+            class="flex-1 p-8 md:p-10 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 relative">
+            <div class="absolute top-0 left-0 right-0 h-1 md:hidden flex">
+                <div class="flex-1 bg-primary"></div>
+                <div class="flex-1 bg-white"></div>
+                <div class="flex-1 bg-indian-green"></div>
+            </div>
+            <div class="mb-6">
+                <h1 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Identify Yourself</h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Enter your Aadhaar number to
+                    receive a One-Time Password on your registered mobile.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('voter.epic_recovery') }}">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Aadhaar
+                            Number</label>
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">fingerprint</span>
+                            </div>
+                            <input name="identifier" required
+                                class="block w-full pl-11 pr-4 py-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm"
+                                placeholder="XXXX XXXX XXXX" type="text" />
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 group shadow-lg shadow-primary/20">
+                        <span>Send OTP</span>
+                        <span
+                            class="material-symbols-outlined group-hover:translate-x-1 transition-transform">send</span>
+                    </button>
+                    <div class="flex items-center gap-2 text-xs text-slate-500 mt-4">
+                        <span class="material-symbols-outlined text-indian-green text-base">verified_user</span>
+                        <span>Secure connection via National Voter Service</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right: OTP Section -->
+        <div class="flex-1 bg-slate-50 dark:bg-slate-800/50 p-8 md:p-10 flex flex-col justify-center {% if not show_otp %}opacity-50 pointer-events-none{% endif %} transition-all duration-500 ease-in-out relative overflow-hidden"
+            id="otp-section">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-indian-green/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+            <div class="relative z-10">
+                <div class="mb-6 flex items-start gap-4">
+                    <div
+                        class="p-3 bg-white dark:bg-slate-800 rounded-full shadow-sm border border-slate-100 dark:border-slate-700">
+                        <span class="material-symbols-outlined text-indian-green text-2xl">lock_clock</span>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">OTP Verification</h2>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Enter the 6-digit code sent to your
+                            registered mobile.</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">One-Time
+                            Password</label>
+                        <input id="otp-input"
+                            class="w-full h-12 text-center text-xl font-bold tracking-widest border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indian-green focus:border-indian-green transition-all shadow-sm"
+                            maxlength="6" placeholder="• • • • • •" type="text" />
+                    </div>
+                    <button type="button" id="btn-verify-otp"
+                        class="w-full bg-indian-green hover:bg-indian-green/90 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 group shadow-lg shadow-indian-green/20">
+                        <span>Verify &amp; Proceed</span>
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </button>
+                    <p id="otp-result" class="text-sm font-semibold text-center hidden"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('btn-verify-otp')?.addEventListener('click', function () {
+        let otp = document.getElementById('otp-input').value.trim();
+        if (!otp || otp.length < 6) { alert('Please enter the 6-digit OTP.'); return; }
+
+        fetch('{{ url_for("voter.api_verify_otp") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ otp: otp })
+        })
+            .then(r => r.json())
+            .then(data => {
+                let el = document.getElementById('otp-result');
+                el.classList.remove('hidden');
+                if (data.success) {
+                    el.textContent = data.message;
+                    el.className = 'text-sm font-semibold text-center text-green-600 bg-green-50 p-4 rounded-lg';
+                } else {
+                    el.textContent = data.message;
+                    el.className = 'text-sm font-semibold text-center text-red-600';
+                }
+            })
+            .catch(() => alert('Network error.'));
+    });
+</script>
+{% endblock %}

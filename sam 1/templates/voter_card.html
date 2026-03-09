@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Voter ID Card{% endblock %}
+
+{% block content %}
+<main class="flex-1 flex flex-col items-center py-10 px-4">
+    <h1 class="text-3xl font-bold mb-8">Digital Voter ID Card</h1>
+    <div
+        class="max-w-md w-full bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <!-- Card Header -->
+        <div class="bg-gradient-to-r from-primary via-white to-indian-green h-2"></div>
+        <div class="bg-indian-blue p-4 text-white text-center">
+            <p class="text-xs font-bold uppercase tracking-widest">Election Commission of India</p>
+            <p class="text-lg font-bold">ELECTOR'S PHOTO IDENTITY CARD</p>
+        </div>
+        <!-- Card Body -->
+        <div class="p-6 space-y-4">
+            <div class="flex gap-6">
+                <div
+                    class="size-24 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    {% if voter.face_image_path %}
+                    <img src="{{ url_for('static', filename='') }}../uploads/{{ voter.epic_number }}.jpg"
+                        alt="Voter Photo" class="w-full h-full object-cover"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                    <span class="material-symbols-outlined text-4xl text-slate-400" style="display:none">person</span>
+                    {% else %}
+                    <span class="material-symbols-outlined text-4xl text-slate-400">person</span>
+                    {% endif %}
+                </div>
+                <div class="space-y-2 flex-1">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">Full Name</p>
+                        <p class="text-lg font-bold">{{ voter.full_name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase">EPIC Number</p>
+                        <p class="text-sm font-mono font-bold text-primary">{{ voter.epic_number }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Date of Birth</p>
+                    <p class="text-sm font-semibold">{{ voter.dob.strftime('%d/%m/%Y') if voter.dob else 'N/A' }}</p>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Constituency</p>
+                    <p class="text-sm font-semibold">{{ voter.constituency }}</p>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Village/Town</p>
+                    <p class="text-sm font-semibold">{{ voter.village or 'N/A' }}</p>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Status</p>
+                    <p
+                        class="text-sm font-bold {% if voter.is_verified %}text-indian-green{% else %}text-yellow-600{% endif %}">
+                        {% if voter.is_verified %}✅ Verified{% else %}⏳ Pending{% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gradient-to-r from-primary via-white to-indian-green h-2"></div>
+    </div>
+    <div class="mt-6 flex gap-4">
+        <button onclick="window.print()"
+            class="px-6 py-3 bg-primary text-white rounded-lg font-bold flex items-center gap-2">
+            <span class="material-symbols-outlined">download</span> Print Card
+        </button>
+        <a href="{{ url_for('voter.index') }}"
+            class="px-6 py-3 border border-slate-300 rounded-lg font-bold flex items-center gap-2 no-underline text-slate-700">
+            <span class="material-symbols-outlined">home</span> Home
+        </a>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Voter Registration | Government of India</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff9933", // Saffron
+                        "secondary": "#138808", // Green
+                        "accent": "#000080", // Navy Blue (Ashoka Chakra)
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#23190f",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 md:px-20 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="size-10 flex items-center justify-center text-accent">
+<!-- Ashoka Chakra placeholder using SVG -->
+<svg class="w-full h-full animate-none" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="8"></circle>
+<g stroke="currentColor" stroke-width="1.5">
+<line x1="50" x2="50" y1="5" y2="95"></line>
+<line x1="5" x2="95" y1="50" y2="50"></line>
+<line x1="18.5" x2="81.5" y1="18.5" y2="81.5"></line>
+<line x1="18.5" x2="81.5" y1="81.5" y2="18.5"></line>
+<!-- Simplified spokes for visual representation -->
+</g>
+</svg>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight uppercase">Election Commission of India</h1>
+<span class="text-xs font-medium text-secondary">भारत निर्वाचन आयोग</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden md:flex items-center justify-center rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 gap-2 text-sm font-bold">
+<span class="material-symbols-outlined text-[20px]">language</span>
+                        English / हिन्दी
+                    </button>
+<button class="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-8 px-4 md:px-20">
+<div class="layout-content-container flex flex-col max-w-[1000px] flex-1">
+<!-- Hero Section -->
+<div class="flex flex-wrap justify-between items-end gap-4 p-4 border-l-4 border-primary bg-white dark:bg-slate-900 rounded-r-xl shadow-sm mb-8">
+<div class="flex min-w-72 flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Form 6</span>
+<span class="text-slate-400 text-xs font-medium">Digital Enrollment Portal</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-tight">Voter Registration</h2>
+<p class="text-slate-600 dark:text-slate-400 text-base font-normal">Secure your right to vote. Complete your digital profile for the 2024 General Elections.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Personal Information -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Section: Identity -->
+<section class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Personal Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Full Name</label>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary" placeholder="As per Aadhaar card" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Voter ID Number (EPIC)</label>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary" placeholder="ABC1234567 (Optional for new)" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Date of Birth</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Aadhaar Number</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-primary focus:border-primary" placeholder="XXXX XXXX 1234" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-slate-400">fingerprint</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Contact -->
+<section class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-8 rounded bg-secondary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">location_on</span>
+</div>
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Location Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Constituency</label>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-secondary focus:border-secondary" placeholder="Enter your constituency" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Village Name</label>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 h-12 px-4 focus:ring-secondary focus:border-secondary" placeholder="Enter your village name" type="text"/>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Biometrics -->
+<div class="space-y-6">
+<!-- Biometric Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-md border border-slate-100 dark:border-slate-800 overflow-hidden">
+<div class="bg-accent p-4 text-white">
+<h3 class="font-bold flex items-center gap-2 uppercase tracking-wide text-sm">
+<span class="material-symbols-outlined">security</span>
+                                        Identity Verification
+                                    </h3>
+</div>
+<div class="p-6 space-y-8">
+<!-- Fingerprint -->
+<div class="flex flex-col items-center text-center gap-4">
+<div class="size-24 rounded-full border-4 border-dashed border-secondary/30 flex items-center justify-center bg-secondary/5 relative group cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-5xl">fingerprint</span>
+<div class="absolute inset-0 rounded-full bg-secondary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-xs font-bold text-secondary">SCAN NOW</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Biometric Scan</h4>
+<p class="text-xs text-slate-500">Scan right index finger to verify</p>
+</div>
+<button class="w-full py-2 px-4 border border-secondary text-secondary rounded-lg font-bold text-sm hover:bg-secondary hover:text-white transition-colors">
+                                            Initialize Scanner
+                                        </button>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Face Auth -->
+<div class="flex flex-col items-center text-center gap-4">
+<div class="w-full aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg relative overflow-hidden flex items-center justify-center border border-slate-200 dark:border-slate-700">
+<div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+<span class="material-symbols-outlined text-slate-400 text-6xl">face</span>
+<div class="absolute top-2 right-2 flex gap-1">
+<span class="size-2 rounded-full bg-red-500"></span>
+<span class="text-[10px] font-bold text-red-500 uppercase">Live Preview</span>
+</div>
+<!-- Scan line simulation -->
+<div class="absolute w-full h-0.5 bg-primary top-1/2 left-0 shadow-[0_0_15px_rgba(255,153,51,0.8)]"></div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Face Authentication</h4>
+<p class="text-xs text-slate-500">Ensure proper lighting and neutral expression</p>
+</div>
+<button class="w-full py-2 px-4 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 shadow-lg shadow-primary/20">
+                                            Capture Photo
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Final Action -->
+<div class="p-2 space-y-4">
+<div class="flex items-start gap-3">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary" id="consent" type="checkbox"/>
+<label class="text-xs text-slate-600 dark:text-slate-400" for="consent">
+                                        I hereby declare that all details provided are correct to the best of my knowledge under the Representation of the People Act, 1950.
+                                    </label>
+</div>
+<button class="w-full bg-secondary text-white py-4 rounded-xl font-black text-lg tracking-wide shadow-xl shadow-secondary/20 hover:scale-[1.02] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">how_to_reg</span>
+                                    COMPLETE REGISTRATION
+                                </button>
+<p class="text-center text-[10px] text-slate-400 uppercase font-bold tracking-widest">Digital India | Secure E-Voting Portal</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Section -->
+<footer class="mt-auto px-4 md:px-20 py-10 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-[1000px] mx-auto">
+<div class="flex items-center gap-6 opacity-60">
+<div class="size-12 rounded overflow-hidden">
+<img alt="Government of India Emblem" class="w-full h-full object-contain" data-alt="Official Emblem of the Indian Government" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeCzW0bOfrjeBcCOxDh-1zrkGtWOwL3AygF8xX6yHYHPYbkBACp3WjySU6uJAYjPQIqH-BQC5F1FbPb8r4HY19DgnPrjaIj8OcpqmeQVqDFZjp6WXPtGNQKQQoEJJIXYRmnXU38-sUVP85bfOBzqaZih_9Ox-XI7n6qG-H3mrTXka69vF1IBv2Zc52PmOR0eYN3lp1ivdAwEI4NAUSfPiNM7faet2aGq_YiWLAOEoMeYjZ5-c7WazyeDDevGoK6yVStizoV0l29ngH"/>
+</div>
+<div class="size-12 rounded overflow-hidden">
+<img alt="ECI Logo" class="w-full h-full object-contain" data-alt="Election Commission of India Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRDSItNSXA475nSDWRVh7Idr3FaTObQH1oWiTWSOdHCOrpGDfLMaokSFHDKcn96Thali0vybNErpBesnDFlW8pfGRKtFxJiMirzBHFWmlKUAarvEwe1GbbgtM6opY_ZsYFwO_MsvKzSgdUuYBmAGCLKjNOzx7CtWhXZtcTv6GtzqDlDuiSvLa8UcepkNE3K12I4cG4XkIDxcAhvUw0HJq7kT_zeSo-uqcUbrNe2F6lR-khCkmZGazYAfrkvLDV2NH84bKnF2EJEs0a"/>
+</div>
+</div>
+<div class="text-center md:text-right">
+<p class="text-slate-500 text-sm">Toll-Free Helpline: 1950</p>
+<p class="text-slate-400 text-xs">© 2024 Election Commission of India. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

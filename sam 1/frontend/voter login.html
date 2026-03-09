@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>National Voter Services Portal | Government of India</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff9933", // Saffron
+                        "indian-green": "#138808",
+                        "indian-blue": "#000080",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#23190f",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Official Government Header -->
+<header class="flex items-center justify-between border-b border-primary/20 bg-white dark:bg-background-dark px-6 md:px-20 py-4">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center p-2 rounded-lg bg-primary/10">
+<span class="material-symbols-outlined text-primary text-3xl">account_balance</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight uppercase">Election Commission of India</h2>
+<p class="text-xs font-semibold text-indian-green tracking-widest uppercase">National Voter Services Portal</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-4 text-sm font-bold gap-2">
+<span class="material-symbols-outlined text-lg">language</span>
+                    English
+                </button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-4 text-sm font-bold gap-2">
+<span class="material-symbols-outlined text-lg">help</span>
+                    Help
+                </button>
+</div>
+<div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">person</span>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-4">
+<div class="w-full max-w-[960px] grid md:grid-cols-2 bg-white dark:bg-slate-900 shadow-xl rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+<!-- Left Side: Information/Visual -->
+<div class="relative hidden md:flex flex-col justify-end p-10 bg-gradient-to-br from-primary via-primary/80 to-indian-green" data-alt="Abstract background with Indian tricolor gradients">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="relative z-10 text-white">
+<h1 class="text-4xl font-bold mb-4">Secure Digital Voting</h1>
+<p class="text-lg opacity-90 leading-relaxed mb-8">Empowering every citizen with a secure and transparent electronic voting mechanism. Your vote is your voice.</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3 bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-sm font-medium">End-to-End Encryption</span>
+</div>
+<div class="flex items-center gap-3 bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined">fingerprint</span>
+<span class="text-sm font-medium">Multi-factor Authentication</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="p-8 md:p-12">
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Voter Login</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Enter your credentials to access your digital ballot.</p>
+</div>
+<div class="space-y-6">
+<!-- Voter ID Input -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Voter ID (EPIC Number)</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all uppercase placeholder:normal-case" placeholder="e.g. ABC1234567" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">badge</span>
+</div>
+</div>
+<!-- Face Auth Section -->
+<div class="p-4 rounded-lg border-2 border-dashed border-primary/30 bg-primary/5">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">face</span>
+<span class="text-sm font-bold text-slate-800 dark:text-slate-200">Facial Recognition</span>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-primary text-white uppercase">Recommended</span>
+</div>
+<button class="w-full py-3 px-4 bg-primary text-white rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">photo_camera</span>
+                            Proceed to Face Auth
+                        </button>
+</div>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+<span class="flex-shrink mx-4 text-xs font-bold text-slate-400 uppercase">Or Continue With</span>
+<div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+</div>
+<!-- Biometric Option -->
+<button class="w-full py-3 px-4 border border-slate-300 dark:border-slate-700 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-indian-green">fingerprint</span>
+                        Biometric Verification
+                    </button>
+<!-- Submit -->
+<button class="w-full py-4 px-4 bg-indian-blue text-white rounded-lg font-bold text-lg flex items-center justify-center gap-2 hover:opacity-90 shadow-lg shadow-indian-blue/20 transition-all mt-4">
+<span class="material-symbols-outlined">lock</span>
+                        Secure Login
+                    </button>
+<div class="text-center mt-6">
+<a class="text-sm font-semibold text-primary hover:underline" href="#">Forgot EPIC Number?</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<footer class="mt-12 text-center text-slate-500 dark:text-slate-400 text-sm">
+<div class="flex flex-wrap justify-center gap-6 mb-4">
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Contact Us</a>
+<a class="hover:text-primary" href="#">Accessibility</a>
+</div>
+<p>© 2024 Election Commission of India. All Rights Reserved.</p>
+</footer>
+</main>
+<!-- Ashoka Chakra Watermark -->
+<div class="fixed bottom-[-100px] right-[-100px] opacity-[0.03] dark:opacity-[0.05] pointer-events-none rotate-12">
+<svg height="400" viewbox="0 0 256 256" width="400" xmlns="http://www.w3.org/2000/svg">
+<circle cx="128" cy="128" fill="none" r="120" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="128" cy="128" fill="currentColor" r="20"></circle>
+<path d="M128 8 L128 248 M8 128 L248 128 M43 43 L213 213 M43 213 L213 43" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</body></html>

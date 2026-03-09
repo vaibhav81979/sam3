@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>E-Voting Admin - Voter Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff9933",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#23190f",
+                        "india-green": "#138808",
+                        "india-blue": "#000080"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-primary/10 flex flex-col fixed h-full z-50">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">how_to_reg</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">E-Voting Admin</h1>
+<p class="text-primary text-xs font-semibold uppercase tracking-wider">Government of India</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-lg transition-colors border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-bold">Voter List</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-sm font-medium">Constituencies</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-sm font-medium">Verification</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<div class="my-4 border-t border-slate-100 dark:border-slate-800"></div>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6">
+<div class="bg-india-green/10 p-4 rounded-xl border border-india-green/20">
+<div class="flex items-center gap-2 mb-2">
+<span class="flex h-2 w-2 rounded-full bg-india-green"></span>
+<span class="text-india-green text-xs font-bold uppercase tracking-widest">Live Status</span>
+</div>
+<p class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">System operational. Secured by National Informatics Centre.</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-72">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search by Voter Name or EPIC ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:border-slate-800"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Admin Portal</p>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-tighter">Election Commission</p>
+</div>
+<div class="size-10 rounded-full border-2 border-primary/20 p-0.5">
+<img alt="Admin Profile" class="w-full h-full rounded-full bg-slate-200" data-alt="Official government administrator profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD10VoUuLXD9mf3agM8aaN6PdbMVkcKfFwX2RGpmi30F0ZwGh9-Qqq93-v_d7fpXuTNvrrFrPusAwOu4BEChE7m_E0ESJKWsQWQIJ7Y-1OrN-J07IlYlX_w_BXRhRjkWHb1jw4v8GLIx5xjd-HaEhnh6OaQnhfwX3l5XS59jUKz2GXUSMueAkRHX0iwYhDULVIPJM0RxVIZsZiv9aY9HXbXpkBTgZC4dlVrVGyWxuB34Ktq615nHALNeEOnOTbrpHA8B1c2T8PNdPWd"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8">
+<!-- Breadcrumb and Title -->
+<div class="mb-8">
+<div class="flex items-center gap-2 text-slate-500 text-sm font-medium mb-2">
+<a class="hover:text-primary" href="#">Admin Dashboard</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-white">Voter Registration Database</span>
+</div>
+<div class="flex justify-between items-end gap-4">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Voter Management</h2>
+<p class="text-slate-500 font-medium mt-1">Official central repository of verified and pending voter applications.</p>
+</div>
+<button class="flex items-center gap-2 border-2 border-india-green text-india-green hover:bg-india-green/10 px-6 py-2 rounded-lg font-bold transition-all"><span class="material-symbols-outlined">fact_check</span>Bulk Verify</button><button class="flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary/10 px-6 py-2 rounded-lg font-bold transition-all">
+<span class="material-symbols-outlined">print</span>
+    Print Voter List
+</button><button class="flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-lg font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined">person_add</span>
+                            Add New Voter
+                        </button>
+</div>
+</div>
+<!-- Filters -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">State</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:border-primary focus:ring-primary/20">
+<option>Maharashtra</option>
+<option>Uttar Pradesh</option>
+<option>Karnataka</option>
+<option>Gujarat</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">District</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:border-primary focus:ring-primary/20">
+<option>Mumbai Suburban</option>
+<option>Pune</option>
+<option>Nagpur</option>
+<option>Nashik</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Constituency</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:border-primary focus:ring-primary/20">
+<option>Andheri East</option>
+<option>Andheri West</option>
+<option>Bandra East</option>
+<option>Bandra West</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Booth / Village</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:border-primary focus:ring-primary/20">
+<option>All Booths</option>
+<option>Booth #42 - Model High School</option>
+<option>Booth #43 - Community Center</option>
+<option>Booth #44 - Municipal Office</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800"><th class="px-6 py-4 w-10"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Voter Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">EPIC Number</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Booth #</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Village / Ward</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Verification Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"><td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">AS</div>
+<span class="font-semibold text-slate-900 dark:text-white">Arjun Singh</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">MH/42/089/004512</td>
+<td class="px-6 py-4 text-sm">Booth #42</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Andheri Ward-4</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-india-green/10 text-india-green text-[10px] font-bold uppercase tracking-tight">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">visibility</span></button>
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">edit</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"><td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-india-blue/20 text-india-blue flex items-center justify-center font-bold text-xs">PP</div>
+<span class="font-semibold text-slate-900 dark:text-white">Priya Patel</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">MH/42/089/004589</td>
+<td class="px-6 py-4 text-sm">Booth #42</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Andheri Ward-4</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase tracking-tight">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Pending
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">visibility</span></button>
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">edit</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"><td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs">RK</div>
+<span class="font-semibold text-slate-900 dark:text-white">Rajesh Kumar</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">MH/42/089/004601</td>
+<td class="px-6 py-4 text-sm">Booth #43</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Andheri Ward-5</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100 text-red-600 text-[10px] font-bold uppercase tracking-tight">
+<span class="material-symbols-outlined text-[14px]">flag</span> Flagged
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">visibility</span></button>
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">edit</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"><td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-india-green/20 text-india-green flex items-center justify-center font-bold text-xs">SV</div>
+<span class="font-semibold text-slate-900 dark:text-white">Sunita Verma</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">MH/42/089/004610</td>
+<td class="px-6 py-4 text-sm">Booth #44</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Andheri Ward-6</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-india-green/10 text-india-green text-[10px] font-bold uppercase tracking-tight">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">visibility</span></button>
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">edit</span></button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"><td class="px-6 py-4"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs">MA</div>
+<span class="font-semibold text-slate-900 dark:text-white">Mohd. Arif</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">MH/42/089/004622</td>
+<td class="px-6 py-4 text-sm">Booth #42</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Andheri Ward-4</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-india-green/10 text-india-green text-[10px] font-bold uppercase tracking-tight">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">visibility</span></button>
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-xl">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/30">
+<div class="text-sm text-slate-500 font-medium">
+                            Showing <span class="text-slate-900 dark:text-white">1 to 5</span> of <span class="text-slate-900 dark:text-white">1,248</span> records
+                        </div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-colors">Previous</button>
+<button class="size-9 bg-primary text-white rounded-lg text-sm font-bold flex items-center justify-center">1</button>
+<button class="size-9 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">2</button>
+<button class="size-9 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">3</button>
+<span class="px-2 pt-2 text-slate-400">...</span>
+<button class="size-9 hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-400 transition-all">250</button>
+<button class="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Footer Summary -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-gradient-to-br from-primary/5 to-primary/10 p-5 rounded-xl border border-primary/20">
+<p class="text-xs font-bold text-primary uppercase tracking-widest mb-1">Total Voters</p>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white">1,248,302</h3>
+<p class="text-xs text-slate-500 mt-2 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-india-green">trending_up</span>
+                            +2.4% from last election cycle
+                        </p>
+</div>
+<div class="bg-gradient-to-br from-india-green/5 to-india-green/10 p-5 rounded-xl border border-india-green/20">
+<p class="text-xs font-bold text-india-green uppercase tracking-widest mb-1">Verified Base</p>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white">98.4%</h3>
+<p class="text-xs text-slate-500 mt-2 font-medium">Validation status: High Accuracy</p>
+</div>
+<div class="bg-gradient-to-br from-india-blue/5 to-india-blue/10 p-5 rounded-xl border border-india-blue/20">
+<p class="text-xs font-bold text-india-blue uppercase tracking-widest mb-1">Pending Sync</p>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white">4,120</h3>
+<p class="text-xs text-slate-500 mt-2 font-medium">Awaiting biometric confirmation</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

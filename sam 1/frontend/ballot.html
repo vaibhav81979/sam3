@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Electronic Ballot Paper{% endblock %}
+
+{% block content %}
+<main class="flex flex-1 justify-center py-8">
+    <div class="layout-content-container flex flex-col max-w-[1000px] flex-1 px-4 md:px-10 gap-6">
+        <!-- Voter Info Header -->
+        <div
+            class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border-l-8 border-primary flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary/10 p-3 rounded-full">
+                    <span class="material-symbols-outlined text-primary text-3xl">person</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">{{ voter.full_name }}</h3>
+                    <p class="text-sm text-slate-500 font-mono">EPIC ID: <span
+                            class="text-slate-900 dark:text-slate-200 font-bold">{{ voter.epic_number }}</span></p>
+                </div>
+            </div>
+            <div class="bg-indian-green/10 px-4 py-2 rounded-lg border border-indian-green/20">
+                <p class="text-xs font-bold text-indian-green uppercase tracking-tighter">Constituency</p>
+                <p class="text-sm font-bold text-slate-800 dark:text-slate-100">{{ voter.constituency }}</p>
+            </div>
+        </div>
+
+        <!-- Page Title -->
+        <div class="flex flex-col gap-2">
+            <h1 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-50 tracking-tight">Electronic
+                Ballot Paper</h1>
+            <p class="text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">event</span>
+                {% if election %}{{ election.name }}{% else %}General Election 2024{% endif %}
+            </p>
+        </div>
+
+        <!-- Instructions Alert -->
+        <div class="bg-blue-50 dark:bg-indian-blue/10 border border-indian-blue/20 rounded-xl p-5 flex gap-4">
+            <span class="material-symbols-outlined text-indian-blue mt-1">info</span>
+            <div class="flex flex-col gap-2">
+                <p class="text-slate-900 dark:text-slate-100 font-bold leading-tight">Instructions for Voting</p>
+                <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+                    Please review all candidates below. Click <strong class="text-primary">"CAST VOTE"</strong> next to
+                    your preferred candidate. You will be asked to confirm your selection.
+                </p>
+            </div>
+        </div>
+
+        <!-- Ballot Header -->
+        <div
+            class="hidden md:grid grid-cols-12 gap-4 px-6 py-2 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <div class="col-span-1">No.</div>
+            <div class="col-span-5">Candidate &amp; Party</div>
+            <div class="col-span-3 text-center">Symbol</div>
+            <div class="col-span-3 text-right">Action</div>
+        </div>
+
+        <!-- Candidate List -->
+        {% for candidate in candidates %}
+        <div class="candidate-row bg-white dark:bg-slate-900 rounded-xl p-4 md:p-6 shadow-sm border-2 border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer"
+            data-candidate-id="{{ candidate.id }}">
+            <div class="grid grid-cols-12 gap-4 items-center">
+                <div class="col-span-12 md:col-span-1">
+                    <div
+                        class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xl font-black text-slate-400">
+                        {{ loop.index }}
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-5">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">{{ candidate.name }}</h3>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider {% if candidate.party_short == 'BJP' %}bg-orange-100 text-orange-700{% elif candidate.party_short == 'INC' %}bg-blue-100 text-blue-700{% elif candidate.party_short == 'AAP' %}bg-cyan-100 text-cyan-700{% elif candidate.party_short == 'NOTA' %}bg-slate-100 text-slate-600{% else %}bg-slate-100 text-slate-600{% endif %}">
+                            {{ candidate.party_short or candidate.party }}
+                        </span>
+                        <span class="text-xs text-slate-500">{{ candidate.party }}</span>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-3 flex justify-center">
+                    <div
+                        class="size-16 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl text-primary">{{ candidate.symbol_icon or 'star'
+                            }}</span>
+                    </div>
+                </div>
+                <div class="col-span-12 md:col-span-3 flex justify-end">
+                    <button type="button" class="vote-btn px-6 py-3 bg-primary text-white font-bold rounded-lg text-sm hover:bg-primary/90 shadow-md shadow-primary/20 transition-all flex items-center gap-2"
+                        data-candidate-id="{{ candidate.id }}"
+                        data-candidate-name="{{ candidate.name }}"
+                        data-candidate-party="{{ candidate.party }}"
+                        onclick="handleVoteClick(this)">
+                        <span class="material-symbols-outlined text-sm">how_to_vote</span>
+                        CAST VOTE
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Security footer -->
+        <div class="text-center text-xs text-slate-400 py-4 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-indian-green text-sm">lock</span>
+            Your vote is encrypted with AES-256 encryption and cannot be traced back to your identity.
+        </div>
+    </div>
+</main>
+
+<!-- Confirmation Modal -->
+<div id="confirm-modal" class="hidden fixed inset-0 bg-black/60 z-[200] flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-slate-900 rounded-2xl p-8 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-800">
+        <div class="text-center space-y-4">
+            <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                <span class="material-symbols-outlined text-primary text-4xl">how_to_vote</span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Confirm Your Vote</h3>
+            <p class="text-slate-600 dark:text-slate-400">You are about to cast your vote for:</p>
+            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                <p class="text-xl font-bold text-slate-900 dark:text-white" id="confirm-candidate-name"></p>
+                <p class="text-sm text-slate-500" id="confirm-candidate-party"></p>
+            </div>
+            <p class="text-xs text-red-500 font-semibold">⚠ This action cannot be undone.</p>
+            <div class="flex gap-4 pt-4">
+                <button onclick="closeModal()"
+                    class="flex-1 py-3 px-4 border-2 border-slate-200 dark:border-slate-700 rounded-lg font-bold hover:bg-slate-50 transition-colors">Cancel</button>
+                <button onclick="submitVote()"
+                    class="flex-1 py-3 px-4 bg-indian-green text-white rounded-lg font-bold hover:bg-indian-green/90 shadow-lg transition-all">Confirm
+                    Vote</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading -->
+<div id="vote-loading" class="hidden fixed inset-0 bg-black/60 z-[300] flex items-center justify-center">
+    <div class="bg-white rounded-xl p-8 flex flex-col items-center gap-4 shadow-2xl">
+        <div class="size-16 border-4 border-indian-green border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-lg font-bold">Encrypting & Recording Vote...</p>
+        <p class="text-sm text-slate-500">Please do not close this window</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let selectedCandidateId = null;
+
+    function handleVoteClick(button) {
+        const id = parseInt(button.dataset.candidateId);
+        const name = button.dataset.candidateName;
+        const party = button.dataset.candidateParty;
+        confirmVote(id, name, party);
+    }
+
+    function confirmVote(id, name, party) {
+        selectedCandidateId = id;
+        document.getElementById('confirm-candidate-name').textContent = name;
+        document.getElementById('confirm-candidate-party').textContent = party;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        selectedCandidateId = null;
+    }
+
+    function submitVote() {
+        if (!selectedCandidateId) return;
+        closeModal();
+        document.getElementById('vote-loading').classList.remove('hidden');
+
+        fetch('{{ url_for("voter.api_cast_vote") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ candidate_id: selectedCandidateId })
+        })
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('vote-loading').classList.add('hidden');
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(() => {
+                document.getElementById('vote-loading').classList.add('hidden');
+                alert('Network error. Please try again.');
+            });
+    }
+</script>
+{% endblock %}
