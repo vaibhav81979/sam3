@@ -7,8 +7,8 @@
         {
             "type": "msedge",
             "request": "launch",
-            "name": "Open register.html",
-            "file": "c:\\Users\\vidus\\OneDrive\\Desktop\\PROJECT VOTING SYSTEM\\sam3\\sam 1\\templates\\register.html"
+            "name": "Open Current HTML File",
+            "file": "${file}"
         }
     ]
 }

@@ -1,217 +1,221 @@
-{% extends "base.html" %}
-{% block title %}Admin Dashboard{% endblock %}
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Dashboard | E-Voting Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="flex flex-col min-h-screen">
 
-{% block content %}
-<div class="flex flex-1">
-    <!-- Sidebar -->
-    <aside class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-white dark:bg-slate-900 p-4 gap-2">
-        <nav class="flex flex-col gap-1">
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white font-semibold"
-                href="{{ url_for('admin.dashboard') }}">
-                <span class="material-symbols-outlined">dashboard</span> Dashboard
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300 transition-colors"
-                href="{{ url_for('admin.voters') }}">
-                <span class="material-symbols-outlined">group</span> Voters
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300 transition-colors"
-                href="{{ url_for('admin.fraud_alerts') }}">
-                <span class="material-symbols-outlined">security</span> Security Logs
-                {% if stats.unresolved_alerts > 0 %}
-                <span class="ml-auto bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{
-                    stats.unresolved_alerts }}</span>
-                {% endif %}
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-primary/5 text-slate-600 dark:text-slate-300 transition-colors"
-                href="{{ url_for('admin.admin_logout') }}">
-                <span class="material-symbols-outlined">logout</span> Logout
-            </a>
-        </nav>
-        <div class="mt-auto p-4 rounded-xl bg-slate-900 text-white relative overflow-hidden">
-            <div class="relative z-10">
-                <p class="text-xs font-bold text-primary mb-1">ELECTION 2024</p>
-                <p class="text-sm font-medium opacity-80">{{ election.name if election else 'No active election' }}</p>
-                <div class="mt-3 h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
-                    <div class="h-full bg-primary w-[57%]"></div>
-                </div>
-            </div>
+    <div class="tricolor">
+        <div class="tc-s"></div>
+        <div class="tc-w"></div>
+        <div class="tc-g"></div>
+    </div>
+
+    <header class="header">
+        <div class="emblem-ring">
+            <svg width="42" height="42" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#F0C040" stroke-width="6" />
+                <circle cx="50" cy="50" r="34" fill="none" stroke="#F0C040" stroke-width="2" />
+                <circle cx="50" cy="50" r="8" fill="#F0C040" />
+                <g stroke="#F0C040" stroke-width="2">
+                    <line x1="50" y1="16" x2="50" y2="84" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(15 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(30 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(45 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(60 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(75 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(90 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(105 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(120 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(135 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(150 50 50)" />
+                    <line x1="50" y1="16" x2="50" y2="84" transform="rotate(165 50 50)" />
+                </g>
+            </svg>
         </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6">
-        <!-- Mobile nav -->
-        <div class="lg:hidden flex gap-2 mb-4 overflow-x-auto">
-            <a href="{{ url_for('admin.dashboard') }}"
-                class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold whitespace-nowrap no-underline">Dashboard</a>
-            <a href="{{ url_for('admin.voters') }}"
-                class="px-4 py-2 bg-slate-100 rounded-lg text-sm font-bold whitespace-nowrap no-underline text-slate-700">Voters</a>
-            <a href="{{ url_for('admin.fraud_alerts') }}"
-                class="px-4 py-2 bg-slate-100 rounded-lg text-sm font-bold whitespace-nowrap no-underline text-slate-700">Alerts</a>
+        <div class="header-txt">
+            <h1>Election Commission of India</h1>
+            <div class="header-devanagari">भारत निर्वाचन आयोग</div>
+            <p>Electronic Voting Portal &nbsp;·&nbsp; General Elections 2026</p>
         </div>
-
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-            <div
-                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                <div class="flex justify-between items-start mb-4">
-                    <span
-                        class="p-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-lg material-symbols-outlined">how_to_reg</span>
-                </div>
-                <p class="text-slate-500 text-sm font-medium">Total Registered Voters</p>
-                <h3 class="text-2xl font-bold mt-1">{{ "{:,}".format(stats.total_voters) }}</h3>
-            </div>
-            <div
-                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                <div class="flex justify-between items-start mb-4">
-                    <span class="p-2 bg-primary/10 text-primary rounded-lg material-symbols-outlined">ballot</span>
-                </div>
-                <p class="text-slate-500 text-sm font-medium">Total Votes Cast</p>
-                <h3 class="text-2xl font-bold mt-1">{{ "{:,}".format(stats.total_votes) }}</h3>
-            </div>
-            <div
-                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                <div class="flex justify-between items-start mb-4">
-                    <span
-                        class="p-2 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 rounded-lg material-symbols-outlined">trending_up</span>
-                </div>
-                <p class="text-slate-500 text-sm font-medium">Voter Turnout</p>
-                <h3 class="text-2xl font-bold mt-1">{{ stats.turnout }}%</h3>
-            </div>
-            <div
-                class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                <div class="flex justify-between items-start mb-4">
-                    <span
-                        class="p-2 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-lg material-symbols-outlined">warning</span>
-                </div>
-                <p class="text-slate-500 text-sm font-medium">Unresolved Alerts</p>
-                <h3 class="text-2xl font-bold mt-1 text-red-600">{{ stats.unresolved_alerts }}</h3>
-            </div>
+        <div style="margin-left:auto; display:flex; gap:20px; align-items:center;">
+             <span class="text-xs font-bold text-white/80 uppercase tracking-widest border border-white/20 rounded-xl px-4 py-1">Chief Electoral Officer</span>
+             <a href="login.html" class="text-sm text-white/70 hover:text-white font-bold transition-colors">Logout ⏏</a>
         </div>
+    </header>
 
-        <!-- Candidate Performance -->
-        {% if candidates %}
-        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm p-6">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-lg font-bold">Candidate Performance</h3>
-                <span class="flex items-center gap-1 text-[10px] font-bold text-primary animate-pulse">
-                    <span class="material-symbols-outlined text-sm">radio_button_checked</span> LIVE
-                </span>
-            </div>
-            <div class="space-y-4">
-                {% set total_votes = candidates | map(attribute='votes_count') | sum %}
-                {% for c in candidates %}
-                <div class="space-y-2">
-                    <div class="flex justify-between text-sm font-semibold">
-                        <span>{{ c.name }} ({{ c.party_short or c.party }})</span>
-                        <span class="text-primary">{{ "%.1f" | format((c.votes_count or 0) / total_votes * 100 if
-                            total_votes > 0 else 0) }}%</span>
+    <div class="border-strip"></div>
+
+    <nav class="nav-ribbon">
+        <a href="../welcome.html">🌐 Language</a>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../login.html">🗳️ Voter Login</a>
+        <a href="../register.html">📝 Register to Vote</a>
+        <a href="../booth.html">📍 Find Your Booth</a>
+        <a href="../candidate.html">👤 Candidate Info</a>
+        <a href="../results.html">📊 Results</a>
+        <a href="../help.html">❓ Help & Support</a>
+        <a href="dashboard.html" class="active" style="margin-left:auto;">🔐 Admin Portal</a>
+    </nav>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="hidden lg:flex w-64 flex-col border-r border-slate-200 bg-white p-4 gap-2 h-full shadow-sm z-10">
+            <nav class="flex flex-col gap-1">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-orange-50 text-primary font-bold transition-colors" href="dashboard.html">
+                    <span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 text-slate-600 font-semibold transition-colors cursor-pointer" href="voters.html">
+                    <span class="material-symbols-outlined">group</span> Voters Database
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 text-slate-600 font-semibold transition-colors cursor-pointer" href="fraud_alerts.html">
+                    <span class="material-symbols-outlined">security</span> Security Logs
+                    <span class="ml-auto bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">2</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 text-slate-600 font-semibold transition-colors cursor-pointer" href="#">
+                    <span class="material-symbols-outlined">settings</span> Settings
+                </a>
+            </nav>
+            <div class="mt-auto p-5 rounded-xl bg-slate-900 text-white relative overflow-hidden shadow-lg border border-slate-800">
+                <div class="relative z-10">
+                    <p class="text-[10px] font-black text-primary mb-1 tracking-widest">ACTIVE ELECTION</p>
+                    <p class="text-sm font-bold opacity-90 leading-tight">General Elections 2026 Phase III</p>
+                    <div class="mt-4 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary w-[65%] shadow-[0_0_10px_rgba(255,153,51,0.5)]"></div>
                     </div>
-                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                        <div class="h-full bg-primary rounded-full transition-all"
-                            style="width: {{ (c.votes_count or 0) / total_votes * 100 if total_votes > 0 else 0 }}%">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-4 lg:p-8 space-y-8 bg-slate-50">
+            
+            <div class="flex justify-between items-end">
+               <div>
+                  <h1 class="text-2xl font-black text-slate-900 tracking-tight">Overview Dashboard</h1>
+                  <p class="text-sm text-slate-500 font-medium">Real-time statistics and voting metrics</p>
+               </div>
+               <button class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-700 shadow-sm flex gap-2 items-center hover:bg-slate-50 transition-colors">
+                  <span class="material-symbols-outlined text-lg">refresh</span> Refresh Data
+               </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="p-2.5 bg-blue-50 text-blue-600 rounded-xl material-symbols-outlined">how_to_reg</span>
+                    </div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Total Registered</p>
+                    <h3 id="stat-registered" class="text-3xl font-black text-slate-900">0</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="p-2.5 bg-orange-50 text-primary rounded-xl material-symbols-outlined">ballot</span>
+                    </div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Votes Cast</p>
+                    <h3 id="stat-voted" class="text-3xl font-black text-slate-900">0</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="p-2.5 bg-green-50 text-indian-green rounded-xl material-symbols-outlined">trending_up</span>
+                    </div>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Voter Turnout</p>
+                    <h3 id="stat-turnout" class="text-3xl font-black text-slate-900">0%</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-rose-200 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="p-2.5 bg-rose-50 text-rose-600 rounded-xl material-symbols-outlined">warning</span>
+                    </div>
+                    <p class="text-rose-500 text-xs font-bold uppercase tracking-widest mb-1">Security Alerts</p>
+                    <h3 class="text-3xl font-black text-rose-600">0</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+               <!-- Candidate Performance -->
+               <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 lg:p-8">
+                   <div class="flex justify-between items-center mb-8 border-b pb-4">
+                       <h3 class="text-lg font-black text-slate-900">Live Vote Share</h3>
+                       <span class="flex items-center gap-1.5 text-[10px] font-black text-indian-green tracking-widest px-2 py-1 bg-green-50 rounded-md">
+                           <span class="material-symbols-outlined text-sm font-bold">radio_button_checked</span> LIVE
+                       </span>
+                   </div>
+                   <div id="vote-share-container" class="space-y-6">
+                       <!-- Data will be injected here -->
+                       <p class="text-slate-400 text-sm font-medium italic">No votes recorded yet.</p>
+                   </div>
+               </div>
+
+               <!-- Fraud Alerts summary -->
+               <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 lg:p-8">
+                  <div class="flex justify-between items-center mb-8 border-b pb-4">
+                     <div>
+                        <h3 class="text-lg font-black text-slate-900">Security & Fraud Alerts</h3>
+                     </div>
+                  </div>
+                  
+                  <div class="space-y-4">
+                  </div>
+                  <button class="w-full mt-6 py-3 border-2 border-slate-200 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors">View All Logs</button>
+               </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let votersList = [];
+            try {
+                votersList = JSON.parse(localStorage.getItem('votersList')) || [];
+            } catch(e) { votersList = []; }
+            
+            const registeredCount = votersList.length;
+            const votedUsers = votersList.filter(v => v.votedParty);
+            const votedCount = votedUsers.length;
+            const turnout = registeredCount > 0 ? (votedCount / registeredCount * 100).toFixed(1) : 0;
+            
+            document.getElementById('stat-registered').textContent = registeredCount;
+            document.getElementById('stat-voted').textContent = votedCount;
+            document.getElementById('stat-turnout').textContent = turnout + "%";
+            
+            if (votedCount > 0) {
+                const container = document.getElementById('vote-share-container');
+                container.innerHTML = '';
+                
+                // Group by party
+                const partyStats = {};
+                votedUsers.forEach(v => {
+                    const key = `${v.votedCandidate} (${v.votedParty})`;
+                    partyStats[key] = (partyStats[key] || 0) + 1;
+                });
+
+                Object.keys(partyStats).forEach(key => {
+                    const count = partyStats[key];
+                    const percent = (count / votedCount * 100).toFixed(1);
+                    
+                    const statDiv = document.createElement('div');
+                    statDiv.className = "mb-4 space-y-2";
+                    statDiv.innerHTML = `
+                        <div class="flex justify-between text-sm font-bold">
+                            <span class="text-slate-800">${key}</span>
+                            <span class="text-primary">${percent}%</span>
                         </div>
-                    </div>
-                    <p class="text-[10px] text-slate-500">{{ "{:,}".format(c.votes_count or 0) }} votes</p>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
-
-        <!-- Fraud Alerts Table -->
-        <div
-            class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
-            <div
-                class="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Security &amp; Fraud Alerts</h3>
-                    <p class="text-xs text-slate-500">Real-time monitoring of suspicious activities</p>
-                </div>
-                {% if stats.unresolved_alerts > 0 %}
-                <div
-                    class="flex items-center gap-2 text-rose-600 bg-rose-50 dark:bg-rose-900/20 px-3 py-1.5 rounded-lg text-xs font-bold">
-                    <span class="material-symbols-outlined text-sm">warning</span>
-                    {{ stats.unresolved_alerts }} ACTION REQUIRED
-                </div>
-                {% endif %}
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr
-                            class="bg-slate-50 dark:bg-slate-950 text-slate-500 text-xs font-bold uppercase tracking-wider">
-                            <th class="px-6 py-4">Timestamp</th>
-                            <th class="px-6 py-4">Alert Type</th>
-                            <th class="px-6 py-4">Constituency</th>
-                            <th class="px-6 py-4">Detail</th>
-                            <th class="px-6 py-4">Risk</th>
-                            <th class="px-6 py-4">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
-                        {% for alert in fraud_alerts %}
-                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
-                            id="alert-{{ alert.id }}">
-                            <td class="px-6 py-4 text-slate-500 whitespace-nowrap">{{ alert.timestamp.strftime('%H:%M:%S
-                                | %d %b') if alert.timestamp else '' }}</td>
-                            <td class="px-6 py-4">
-                                <span
-                                    class="flex items-center gap-1.5 font-bold
-                                    {% if alert.risk_level == 'critical' %}text-rose-600{% elif alert.risk_level == 'high' %}text-orange-600{% else %}text-yellow-600{% endif %}">
-                                    <span class="material-symbols-outlined text-sm">
-                                        {% if 'duplicate' in alert.alert_type %}content_copy{% elif 'face' in
-                                        alert.alert_type %}face_retouching_off{% else %}warning{% endif %}
-                                    </span>
-                                    {{ alert.alert_type | replace('_', ' ') | title }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4">{{ alert.constituency or 'N/A' }}</td>
-                            <td class="px-6 py-4 text-xs max-w-[200px] truncate">{{ alert.detail or '' }}</td>
-                            <td class="px-6 py-4">
-                                <span class="px-2 py-0.5 rounded font-bold text-[10px]
-                                    {% if alert.risk_level == 'critical' %}bg-rose-100 text-rose-700
-                                    {% elif alert.risk_level == 'high' %}bg-orange-100 text-orange-700
-                                    {% else %}bg-yellow-100 text-yellow-700{% endif %}">
-                                    {{ alert.risk_level | upper }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4">
-                                {% if alert.is_resolved %}
-                                <span class="text-green-600 font-semibold text-xs">✅ Resolved</span>
-                                {% else %}
-                                <button onclick="resolveAlert({{ alert.id }})"
-                                    class="text-primary hover:underline font-semibold">Review</button>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                        {% if not fraud_alerts %}
-                        <tr>
-                            <td colspan="6" class="px-6 py-8 text-center text-slate-400">No alerts found.</td>
-                        </tr>
-                        {% endif %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </main>
-</div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-    function resolveAlert(id) {
-        if (!confirm('Mark this alert as resolved?')) return;
-        fetch('/admin/api/resolve-alert/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' } })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    let row = document.getElementById('alert-' + id);
-                    let actionCell = row.querySelector('td:last-child');
-                    actionCell.innerHTML = '<span class="text-green-600 font-semibold text-xs">✅ Resolved</span>';
-                }
-            });
-    }
-</script>
-{% endblock %}
+                        <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-primary rounded-full transition-all" style="width: ${percent}%"></div>
+                        </div>
+                        <p class="text-[11px] font-semibold text-slate-500">${count} vote(s) total</p>
+                    `;
+                    container.appendChild(statDiv);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

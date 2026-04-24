@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Info — E-Voting Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#FF9933', 'indian-green': '#138808', 'indian-blue': '#000080' } } }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50">
+  <main class="flex-1 flex flex-col items-center justify-center py-16 px-4 w-full">
+    <div class="w-full max-w-[600px] text-center mb-8">
+      <h1 class="text-3xl font-black text-slate-900 mb-3 tracking-tight">Know Your Candidates</h1>
+      <p class="text-sm text-slate-600 font-medium">Select your constituency to view the list of contesting candidates.</p>
+    </div>
+
+    <!-- Candidate Card -->
+    <div class="w-full max-w-[600px] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative">
+      <div class="h-2 w-full flex">
+        <div class="flex-1 bg-primary"></div>
+        <div class="flex-1 bg-white"></div>
+        <div class="flex-1 bg-indian-green"></div>
+      </div>
+
+      <div class="p-8 sm:p-10">
+        <div class="mb-8">
+          <label class="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2 px-1">Select Constituency</label>
+          <div class="relative group">
+            <span class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">location_city</span>
+            <select class="w-full pl-14 pr-4 py-4 rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-primary focus:ring-0 outline-none text-base font-bold transition-all appearance-none cursor-pointer">
+              <option>New Delhi - 01</option>
+              <option>Mumbai South - 02</option>
+              <option>Bangalore Central - 03</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Candidate Item -->
+          <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500 overflow-hidden">
+               <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Raj" alt="Candidate" class="w-full h-full object-cover"/>
+            </div>
+            <div class="flex-1">
+               <h4 class="text-base font-bold text-slate-900">Rajesh Kumar</h4>
+               <p class="text-xs text-slate-500">Party A</p>
+            </div>
+            <div class="text-right">
+               <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 font-bold text-xs rounded-full">Age: 45</span>
+            </div>
+          </div>
+
+          <!-- Candidate Item -->
+          <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500 overflow-hidden">
+               <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Priya" alt="Candidate" class="w-full h-full object-cover"/>
+            </div>
+            <div class="flex-1">
+               <h4 class="text-base font-bold text-slate-900">Dr. Priya Sharma</h4>
+               <p class="text-xs text-slate-500">Party B</p>
+            </div>
+            <div class="text-right">
+               <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 font-bold text-xs rounded-full">Age: 38</span>
+            </div>
+          </div>
+
+          <!-- Candidate Item -->
+          <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500 overflow-hidden">
+               <span class="material-symbols-outlined">person</span>
+            </div>
+            <div class="flex-1">
+               <h4 class="text-base font-bold text-slate-900">Amit Singh</h4>
+               <p class="text-xs text-slate-500">Independent</p>
+            </div>
+            <div class="text-right">
+               <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 font-bold text-xs rounded-full">Age: 50</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>
